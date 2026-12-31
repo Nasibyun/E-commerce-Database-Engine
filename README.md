@@ -21,6 +21,9 @@ Built around an e-commerce workload, the project goes beyond traditional CRUD ap
 [Recovery](recovery_plan.md)
 
 ---
+## Live Demo
+
+Vercel : [https://itstrata.vercel.app/](https://itstrata.vercel.app/)
 
 ## Overview
 
