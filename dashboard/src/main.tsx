@@ -1,3 +1,4 @@
+import { Gallery, Counter } from "./Gallery";
 import { Inventory } from "./Inventory";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -131,6 +132,14 @@ function Spark({ values, i }: { values: number[]; i: number }) {
   );
 }
 function App() {
+  const [gallery, openGallery] = useState<{
+    first: number;
+    list: number[];
+  } | null>(null);
+  const preview = (first: number, list = products.map((_, i) => i)) => {
+    show("");
+    openGallery({ first, list });
+  };
   const [page, setPage] = useState(
     Math.max(0, pages.indexOf(decodeURIComponent(location.hash.slice(1)))),
   );
@@ -169,6 +178,7 @@ function App() {
         Math.max(0, pages.indexOf(decodeURIComponent(location.hash.slice(1)))),
       );
       show("");
+      openGallery(null);
     };
     const esc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -569,7 +579,7 @@ function App() {
             </button>
           </div>
         </header>
-        <article>
+        <article key={page} className={page === 0 ? "overview" : ""}>
           <div className="row heading">
             <div>
               <h1>{pages[page]}</h1>
@@ -616,6 +626,18 @@ function App() {
                   return (
                     <button
                       className="card metric"
+                      aria-pressed={metric === i}
+                      onPointerMove={(e) => {
+                        const b = e.currentTarget.getBoundingClientRect();
+                        e.currentTarget.style.setProperty(
+                          "--x",
+                          e.clientX - b.left + "px",
+                        );
+                        e.currentTarget.style.setProperty(
+                          "--y",
+                          e.clientY - b.top + "px",
+                        );
+                      }}
                       key={m}
                       onClick={() => chart(i)}
                     >
@@ -625,7 +647,9 @@ function App() {
                         </span>
                         {m}
                       </div>
-                      <h3>{amount(i, values[i])}</h3>
+                      <h3>
+                        <Counter value={values[i]} currency={i % 2 === 0} />
+                      </h3>
                       <div className="flex trend">
                         <b className={change < 0 ? "negative" : ""}>
                           <Direction />
@@ -675,7 +699,7 @@ function App() {
                     <span />
                     Previous period
                   </div>
-                  <div className="plot">
+                  <div className="plot" key={metric + "-" + range}>
                     <ResponsiveContainer width="100%" height="100%">
                       <ComposedChart
                         data={days}
@@ -710,7 +734,7 @@ function App() {
                           tickFormatter={(v) =>
                             (metric % 2 === 0 ? "₹" : "") + label(v)
                           }
-                          width={53}
+                          width={64}
                           tickMargin={9}
                         />
                         <Tooltip
@@ -752,11 +776,17 @@ function App() {
                       key={p.i}
                       className="product"
                       onClick={() => {
-                        pick(p.i);
-                        show("Product details");
+                        preview(
+                          p.i,
+                          productRows.map((row) => row.i),
+                        );
                       }}
                     >
-                      <img src={image(p.i)} />
+                      <img
+                        className={!data.stock[p.i] ? "dull" : ""}
+                        src={image(p.i)}
+                        alt=""
+                      />
                       <span>
                         {p.name}
                         <small>{p.units} sold</small>
@@ -769,7 +799,9 @@ function App() {
             </>
           )}
           {(page === 1 || page === 0) && orderTable}
-          {page === 2 && <Inventory stock={data.stock} choose={choose} />}
+          {page === 2 && (
+            <Inventory stock={data.stock} choose={choose} preview={preview} />
+          )}
           {page === 4 && (
             <div className="grid">
               <section className="card pad">
@@ -894,6 +926,14 @@ function App() {
           )}
         </article>
       </main>
+      {gallery && (
+        <Gallery
+          {...gallery}
+          stock={data.stock}
+          close={() => openGallery(null)}
+          order={choose}
+        />
+      )}
       {modal && (
         <div className="veil" onClick={() => show("")}>
           <section
@@ -949,25 +989,6 @@ function App() {
                 </div>
               </>
             )}
-            {modal === "Product details" && (
-              <>
-                <div className="product">
-                  <img src={image(item)} />
-                  <span>
-                    {products[item][0]}
-                    <small>{data.stock[item]} available</small>
-                  </span>
-                  <b>{money(products[item][2])}</b>
-                </div>
-                <button
-                  className="btn primary"
-                  disabled={!data.stock[item]}
-                  onClick={() => choose(item)}
-                >
-                  New order
-                </button>
-              </>
-            )}
             {modal === "Notifications" && (
               <>
                 {data.stock.map((q, i) =>
@@ -976,8 +997,7 @@ function App() {
                       className="product"
                       key={i}
                       onClick={() => {
-                        pick(i);
-                        show("Product details");
+                        preview(i);
                       }}
                     >
                       <Package />
@@ -1052,7 +1072,7 @@ function App() {
                 >
                   Project on GitHub ↗
                 </a>
-                <h3>Pinterest sources</h3>
+                <h3>Photography credits</h3>
                 {sources.map((url, i) => (
                   <p key={i}>
                     <a href={url} target="_blank">

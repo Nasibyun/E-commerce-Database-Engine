@@ -70,7 +70,7 @@ export const timeOf = (n: number) =>
   });
 export const image = (p: number) => "/products/" + catalog[p].file;
 export const randomKey = () => crypto.randomUUID();
-export const key = "strata-v2";
+export const key = "strata-studio-v1";
 export function sample(): Data {
   const orders: Order[] = [],
     events: Event[] = [];

@@ -4,6 +4,8 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 from server import app, snapshot
 
+with TestClient(app) as startup:
+    assert startup.get("/").status_code == 200
 client = TestClient(app)
 before = snapshot()
 assert before["stock"][0] == 76

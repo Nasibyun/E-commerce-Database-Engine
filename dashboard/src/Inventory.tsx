@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Expand,
   Search,
   Plus,
   Download,
@@ -17,9 +18,11 @@ const availability = (q: number) =>
 export function Inventory({
   stock,
   choose,
+  preview,
 }: {
   stock: number[];
   choose: (i: number) => void;
+  preview: (i: number, selection: number[]) => void;
 }) {
   const [search, find] = useState("");
   const [category, select] = useState("");
@@ -186,16 +189,37 @@ export function Inventory({
         </section>
       )}
       <div className="catalog">
-        {rows.slice(current * size, (current + 1) * size).map((p) => (
-          <section className="card" key={p.i}>
-            <div className="photo">
-              <img src={image(p.i)} alt={p.name} loading="lazy" />
+        {rows.slice(current * size, (current + 1) * size).map((p, position) => (
+          <section
+            className={"card piece" + (!p.q ? " depleted" : "")}
+            key={p.i}
+            style={{ animationDelay: position * 35 + "ms" }}
+          >
+            <button
+              className="photo"
+              aria-label={"Preview " + p.name}
+              onClick={() =>
+                preview(
+                  p.i,
+                  rows.map((row) => row.i),
+                )
+              }
+            >
+              <img
+                src={image(p.i)}
+                alt={p.name}
+                loading={position < 4 ? "eager" : "lazy"}
+                decoding="async"
+              />
+              <span className="magnify">
+                <Expand />
+              </span>
               {p.q < 20 && (
                 <span className={"badge " + (!p.q ? "Cancelled" : "")}>
                   {availability(p.q)}
                 </span>
               )}
-            </div>
+            </button>
             <div className="row">
               <small>{p.group}</small>
               <small>{p.sku}</small>
@@ -206,8 +230,13 @@ export function Inventory({
               <small>{p.q} available</small>
             </div>
             <button disabled={!p.q} className="btn" onClick={() => choose(p.i)}>
-              <Plus />
-              New order
+              {p.q ? (
+                <>
+                  <Plus /> New order
+                </>
+              ) : (
+                "Sold out"
+              )}
             </button>
           </section>
         ))}

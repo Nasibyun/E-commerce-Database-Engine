@@ -1,6 +1,7 @@
 """Loopback-only lab. Run one ASGI worker against the disposable fixture."""
 
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +18,24 @@ from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 CATALOG = json.loads((Path(__file__).parent / "src/catalog.json").read_text())
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Never map old warehouse rows to a replacement catalog.
+    with session() as c:
+        c.execute(
+            "SELECT product_id,product_name,unit_price FROM products ORDER BY product_id"
+        )
+        expected = [(i, p["name"], p["price"]) for i, p in enumerate(CATALOG, 1)]
+        if c.fetchall() != expected:
+            raise RuntimeError(
+                "Catalog mismatch. Start a fresh strata-studio lab as shown in dashboard/README.md."
+            )
+    yield
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
 )

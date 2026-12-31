@@ -1,422 +1,422 @@
 [
   {
-    "name": "AirPods Max",
-    "category": "Audio",
-    "price": 24990,
-    "stock": 76,
-    "file": "1.jpg"
-  },
-  {
-    "name": "Milano Leather Bag",
-    "category": "Accessories",
-    "price": 12500,
-    "stock": 98,
-    "file": "2.png"
-  },
-  {
-    "name": "New Balance 530",
-    "category": "Footwear",
-    "price": 8999,
-    "stock": 120,
-    "file": "3.png"
-  },
-  {
-    "name": "Byredo Eau de Parfum",
-    "category": "Fragrance",
-    "price": 7200,
-    "stock": 12,
-    "file": "4.png"
-  },
-  {
-    "name": "Essential Cotton Tee",
-    "category": "Apparel",
-    "price": 1499,
-    "stock": 168,
-    "file": "5.png"
-  },
-  {
-    "name": "AirPods Pro",
-    "category": "Audio",
-    "price": 18990,
-    "stock": 28,
-    "file": "item-6.jpg"
-  },
-  {
-    "name": "Marshall Home Speaker",
-    "category": "Audio",
-    "price": 26999,
-    "stock": 65,
-    "file": "7.jpg"
-  },
-  {
-    "name": "Classic Wired Earbuds",
-    "category": "Audio",
-    "price": 1790,
-    "stock": 102,
-    "file": "8.jpg"
-  },
-  {
-    "name": "Retro Cassette Player",
-    "category": "Audio",
-    "price": 3299,
-    "stock": 6,
-    "file": "9.jpg"
-  },
-  {
-    "name": "Silver Music Player",
-    "category": "Audio",
-    "price": 5490,
-    "stock": 43,
-    "file": "10.jpg"
-  },
-  {
-    "name": "Sand Wireless Headphones",
-    "category": "Audio",
-    "price": 8999,
-    "stock": 80,
-    "file": "11.jpg"
-  },
-  {
-    "name": "Marshall On-Ear Headphones",
-    "category": "Audio",
-    "price": 11990,
-    "stock": 117,
-    "file": "12.jpg"
-  },
-  {
-    "name": "Blush JBL Headphones",
-    "category": "Audio",
-    "price": 4499,
-    "stock": 21,
-    "file": "13.jpg"
-  },
-  {
-    "name": "Canvas Carryall",
-    "category": "Accessories",
-    "price": 2499,
-    "stock": 58,
-    "file": "14.jpg"
-  },
-  {
-    "name": "Noir Sunglasses",
-    "category": "Accessories",
-    "price": 1990,
-    "stock": 95,
-    "file": "15.jpg"
-  },
-  {
-    "name": "Sculpted Gold Hoops",
-    "category": "Accessories",
-    "price": 1299,
-    "stock": 132,
-    "file": "16.jpg"
-  },
-  {
-    "name": "Dune Stacking Rings",
-    "category": "Accessories",
-    "price": 1799,
-    "stock": 36,
-    "file": "17.jpg"
-  },
-  {
-    "name": "Metro Backpack",
-    "category": "Accessories",
-    "price": 3499,
-    "stock": 73,
-    "file": "18.jpg"
-  },
-  {
-    "name": "Cherry Patent Bag",
-    "category": "Accessories",
-    "price": 5490,
-    "stock": 110,
-    "file": "19.jpg"
-  },
-  {
-    "name": "Navy Travel Tote",
-    "category": "Accessories",
-    "price": 6999,
-    "stock": 14,
-    "file": "20.jpg"
-  },
-  {
-    "name": "Suede Shopper",
-    "category": "Accessories",
-    "price": 4799,
-    "stock": 51,
-    "file": "21.jpg"
-  },
-  {
-    "name": "Classic Cap",
-    "category": "Accessories",
-    "price": 999,
-    "stock": 0,
-    "file": "22.jpg"
-  },
-  {
-    "name": "Cloud Court Sneakers",
-    "category": "Footwear",
-    "price": 3990,
-    "stock": 125,
-    "file": "23.jpg"
-  },
-  {
-    "name": "Taupe Suede Clogs",
-    "category": "Footwear",
-    "price": 7499,
-    "stock": 29,
-    "file": "24.jpg"
-  },
-  {
-    "name": "Ruby Ballet Flats",
-    "category": "Footwear",
-    "price": 2899,
-    "stock": 66,
-    "file": "25.jpg"
-  },
-  {
-    "name": "Adidas Gazelle Burgundy",
-    "category": "Footwear",
-    "price": 10999,
-    "stock": 103,
-    "file": "26.jpg"
-  },
-  {
-    "name": "Puma Speedcat Red",
-    "category": "Footwear",
-    "price": 9999,
-    "stock": 7,
-    "file": "27.jpg"
-  },
-  {
-    "name": "Silver Running Shoes",
-    "category": "Footwear",
-    "price": 8990,
-    "stock": 44,
-    "file": "28.jpg"
-  },
-  {
-    "name": "Black Platform Boots",
-    "category": "Footwear",
-    "price": 7890,
-    "stock": 81,
-    "file": "29.jpg"
-  },
-  {
-    "name": "White Classic Clogs",
-    "category": "Footwear",
-    "price": 3299,
-    "stock": 118,
-    "file": "30.jpg"
-  },
-  {
-    "name": "Chestnut Slippers",
-    "category": "Footwear",
-    "price": 2599,
-    "stock": 22,
-    "file": "31.jpg"
-  },
-  {
-    "name": "Coco Mademoiselle",
-    "category": "Fragrance",
-    "price": 11800,
-    "stock": 59,
-    "file": "32.jpg"
-  },
-  {
-    "name": "Dior Sauvage",
-    "category": "Fragrance",
-    "price": 9800,
-    "stock": 0,
-    "file": "33.jpg"
+    "name": "Merlot Top Handle",
+    "category": "Bags",
+    "price": 12900,
+    "file": "studio-1.webp",
+    "stock": 76
   },
   {
     "name": "Tom Ford Lost Cherry",
     "category": "Fragrance",
     "price": 17990,
-    "stock": 133,
-    "file": "34.jpg"
+    "file": "studio-2.webp",
+    "stock": 98
   },
   {
-    "name": "Jo Malone Cologne",
+    "name": "Fujifilm X100VI",
+    "category": "Cameras",
+    "price": 149990,
+    "file": "studio-3.webp",
+    "stock": 120
+  },
+  {
+    "name": "Beoplay EX · Gold",
+    "category": "Earbuds",
+    "price": 22900,
+    "file": "studio-4.webp",
+    "stock": 12
+  },
+  {
+    "name": "Cartier Tank Louis",
+    "category": "Watches",
+    "price": 385000,
+    "file": "studio-5.webp",
+    "stock": 168
+  },
+  {
+    "name": "Walnut Turntable",
+    "category": "Audio",
+    "price": 24990,
+    "file": "studio-6.webp",
+    "stock": 28
+  },
+  {
+    "name": "Coach Tabby · Cocoa",
+    "category": "Bags",
+    "price": 34990,
+    "file": "studio-7.webp",
+    "stock": 65
+  },
+  {
+    "name": "Byredo Blanche",
     "category": "Fragrance",
-    "price": 6200,
-    "stock": 37,
-    "file": "35.jpg"
+    "price": 14500,
+    "file": "studio-8.webp",
+    "stock": 0
+  },
+  {
+    "name": "Instax Mini Evo · Brown",
+    "category": "Cameras",
+    "price": 19990,
+    "file": "studio-9.webp",
+    "stock": 6
+  },
+  {
+    "name": "Marshall Minor III · Burgundy",
+    "category": "Earbuds",
+    "price": 10990,
+    "file": "studio-10.webp",
+    "stock": 43
+  },
+  {
+    "name": "Brass Dome Lamp",
+    "category": "Objects",
+    "price": 5490,
+    "file": "studio-11.webp",
+    "stock": 80
+  },
+  {
+    "name": "Amber Tortoise Frames",
+    "category": "Accessories",
+    "price": 4490,
+    "file": "studio-12.webp",
+    "stock": 117
   },
   {
     "name": "Le Labo Santal 33",
     "category": "Fragrance",
     "price": 14990,
-    "stock": 74,
-    "file": "36.jpg"
+    "file": "studio-13.webp",
+    "stock": 21
+  },
+  {
+    "name": "Midnight Crescent Bag",
+    "category": "Bags",
+    "price": 9790,
+    "file": "studio-14.webp",
+    "stock": 58
+  },
+  {
+    "name": "Leica Q3",
+    "category": "Cameras",
+    "price": 539000,
+    "file": "studio-15.webp",
+    "stock": 95
+  },
+  {
+    "name": "AirPods Pro",
+    "category": "Earbuds",
+    "price": 18990,
+    "file": "studio-16.webp",
+    "stock": 132
+  },
+  {
+    "name": "Marshall Stanmore III",
+    "category": "Audio",
+    "price": 39990,
+    "file": "studio-17.webp",
+    "stock": 36
+  },
+  {
+    "name": "Cognac Leather Journal",
+    "category": "Objects",
+    "price": 2290,
+    "file": "studio-18.webp",
+    "stock": 73
+  },
+  {
+    "name": "Omega Speedmaster",
+    "category": "Watches",
+    "price": 365000,
+    "file": "studio-19.webp",
+    "stock": 110
+  },
+  {
+    "name": "Oxblood Card Wallet",
+    "category": "Accessories",
+    "price": 3490,
+    "file": "studio-20.webp",
+    "stock": 14
+  },
+  {
+    "name": "Sandstone Satchel",
+    "category": "Bags",
+    "price": 15890,
+    "file": "studio-21.webp",
+    "stock": 51
+  },
+  {
+    "name": "Jo Malone Cologne",
+    "category": "Fragrance",
+    "price": 6200,
+    "file": "studio-22.webp",
+    "stock": 42
+  },
+  {
+    "name": "Nikon Film SLR",
+    "category": "Cameras",
+    "price": 26900,
+    "file": "studio-23.webp",
+    "stock": 125
+  },
+  {
+    "name": "Nothing Ear · White",
+    "category": "Earbuds",
+    "price": 9999,
+    "file": "studio-24.webp",
+    "stock": 29
+  },
+  {
+    "name": "Byredo Mojave Ghost",
+    "category": "Fragrance",
+    "price": 12490,
+    "file": "studio-25.webp",
+    "stock": 66
+  },
+  {
+    "name": "Instax Mini 11 · Blush",
+    "category": "Cameras",
+    "price": 6499,
+    "file": "studio-26.webp",
+    "stock": 103
+  },
+  {
+    "name": "Sony WF-1000XM5 · Rose",
+    "category": "Earbuds",
+    "price": 19990,
+    "file": "studio-27.webp",
+    "stock": 7
+  },
+  {
+    "name": "Bottega Veneta Andiamo",
+    "category": "Bags",
+    "price": 279000,
+    "file": "studio-28.webp",
+    "stock": 44
+  },
+  {
+    "name": "Junghans Max Bill",
+    "category": "Watches",
+    "price": 68900,
+    "file": "studio-29.webp",
+    "stock": 81
+  },
+  {
+    "name": "Como Portable Lamp",
+    "category": "Objects",
+    "price": 12900,
+    "file": "studio-30.webp",
+    "stock": 118
+  },
+  {
+    "name": "AirPods Max · Silver",
+    "category": "Audio",
+    "price": 49900,
+    "file": "studio-31.webp",
+    "stock": 22
+  },
+  {
+    "name": "Loewe Puzzle · Ochre",
+    "category": "Bags",
+    "price": 169000,
+    "file": "studio-32.webp",
+    "stock": 59
+  },
+  {
+    "name": "Replica Afternoon Delight",
+    "category": "Fragrance",
+    "price": 8400,
+    "file": "studio-33.webp",
+    "stock": 0
+  },
+  {
+    "name": "Parker Duofold",
+    "category": "Objects",
+    "price": 36900,
+    "file": "studio-34.webp",
+    "stock": 133
+  },
+  {
+    "name": "Hasselblad Studio Kit",
+    "category": "Cameras",
+    "price": 99500,
+    "file": "studio-35.webp",
+    "stock": 37
+  },
+  {
+    "name": "Sony Wireless · Onyx",
+    "category": "Earbuds",
+    "price": 14990,
+    "file": "studio-36.webp",
+    "stock": 74
+  },
+  {
+    "name": "Dior Sauvage",
+    "category": "Fragrance",
+    "price": 9800,
+    "file": "studio-37.webp",
+    "stock": 111
+  },
+  {
+    "name": "Chestnut Boston Bag",
+    "category": "Bags",
+    "price": 8790,
+    "file": "studio-38.webp",
+    "stock": 15
+  },
+  {
+    "name": "Vintage Gold Dress Watch",
+    "category": "Watches",
+    "price": 79900,
+    "file": "studio-39.webp",
+    "stock": 52
+  },
+  {
+    "name": "Harrwitz Chess Set",
+    "category": "Objects",
+    "price": 18900,
+    "file": "studio-40.webp",
+    "stock": 89
+  },
+  {
+    "name": "B&O Beo Grace",
+    "category": "Earbuds",
+    "price": 39990,
+    "file": "studio-41.webp",
+    "stock": 126
+  },
+  {
+    "name": "Olympus Pocket Camera",
+    "category": "Cameras",
+    "price": 42900,
+    "file": "studio-42.webp",
+    "stock": 30
+  },
+  {
+    "name": "Beosound Balance",
+    "category": "Audio",
+    "price": 189000,
+    "file": "studio-43.webp",
+    "stock": 67
   },
   {
     "name": "YSL Libre",
     "category": "Fragrance",
     "price": 8499,
-    "stock": 111,
-    "file": "37.jpg"
+    "file": "studio-44.webp",
+    "stock": 104
   },
   {
-    "name": "Oversized Grey Hoodie",
-    "category": "Apparel",
-    "price": 2490,
-    "stock": 15,
-    "file": "38.jpg"
+    "name": "Bordeaux Mini Bag",
+    "category": "Bags",
+    "price": 11490,
+    "file": "studio-45.webp",
+    "stock": 8
   },
   {
-    "name": "Relaxed Blue Denim",
-    "category": "Apparel",
-    "price": 3199,
-    "stock": 52,
-    "file": "39.png"
+    "name": "Silver Cabin Case",
+    "category": "Accessories",
+    "price": 34900,
+    "file": "studio-46.webp",
+    "stock": 45
   },
   {
-    "name": "Navy Crewneck",
-    "category": "Apparel",
-    "price": 1999,
-    "stock": 89,
-    "file": "40.png"
+    "name": "Tom Dixon Bell Lamp",
+    "category": "Objects",
+    "price": 21900,
+    "file": "studio-47.webp",
+    "stock": 82
   },
   {
-    "name": "Cocoa Zip Hoodie",
-    "category": "Apparel",
-    "price": 2799,
-    "stock": 126,
-    "file": "41.jpg"
+    "name": "Marshall Motif ANC",
+    "category": "Earbuds",
+    "price": 16490,
+    "file": "studio-48.webp",
+    "stock": 119
   },
   {
-    "name": "Cable Knit Sweater",
-    "category": "Apparel",
-    "price": 3699,
-    "stock": 30,
-    "file": "42.jpg"
+    "name": "Maroon Leather Tote",
+    "category": "Bags",
+    "price": 12990,
+    "file": "studio-49.webp",
+    "stock": 23
   },
   {
-    "name": "Forest Track Jacket",
-    "category": "Apparel",
-    "price": 4399,
-    "stock": 67,
-    "file": "43.jpg"
+    "name": "Byredo Bal d’Afrique",
+    "category": "Fragrance",
+    "price": 14990,
+    "file": "studio-50.webp",
+    "stock": 60
   },
   {
-    "name": "Black Biker Jacket",
-    "category": "Apparel",
-    "price": 7999,
-    "stock": 104,
-    "file": "44.jpg"
+    "name": "Nikon FM · 50 mm",
+    "category": "Cameras",
+    "price": 29900,
+    "file": "studio-51.webp",
+    "stock": 97
   },
   {
-    "name": "Oxford Stripe Shirt",
-    "category": "Apparel",
-    "price": 1899,
-    "stock": 8,
-    "file": "45.jpg"
+    "name": "Montegrappa Fountain Pen",
+    "category": "Objects",
+    "price": 12900,
+    "file": "studio-52.webp",
+    "stock": 0
   },
   {
-    "name": "Light Wash Denim Jacket",
-    "category": "Apparel",
-    "price": 3290,
-    "stock": 45,
-    "file": "46.jpg"
+    "name": "Tissot PRX · Emerald",
+    "category": "Watches",
+    "price": 41900,
+    "file": "studio-53.webp",
+    "stock": 38
   },
   {
-    "name": "Pink iPhone 15",
-    "category": "Electronics",
-    "price": 54900,
-    "stock": 82,
-    "file": "47.jpg"
+    "name": "Beats Studio Buds · Red",
+    "category": "Earbuds",
+    "price": 11990,
+    "file": "studio-54.webp",
+    "stock": 75
   },
   {
-    "name": "Instax Mini Camera",
-    "category": "Electronics",
-    "price": 6499,
-    "stock": 119,
-    "file": "48.jpg"
+    "name": "Sony Walkman",
+    "category": "Audio",
+    "price": 12490,
+    "file": "studio-55.webp",
+    "stock": 112
   },
   {
-    "name": "Kindle Paperwhite",
-    "category": "Electronics",
-    "price": 13999,
-    "stock": 23,
-    "file": "49.jpg"
+    "name": "Replica Matcha Meditation",
+    "category": "Fragrance",
+    "price": 8200,
+    "file": "studio-56.webp",
+    "stock": 16
   },
   {
-    "name": "Pocket Digital Camera",
-    "category": "Electronics",
-    "price": 9499,
-    "stock": 60,
-    "file": "50.jpg"
+    "name": "Bode Shoulder Bag",
+    "category": "Bags",
+    "price": 16900,
+    "file": "studio-57.webp",
+    "stock": 53
   },
   {
-    "name": "Striped Ceramic Mug",
-    "category": "Home",
-    "price": 790,
-    "stock": 97,
-    "file": "51.jpg"
+    "name": "Instax Mini Evo · Black",
+    "category": "Cameras",
+    "price": 19990,
+    "file": "studio-58.webp",
+    "stock": 90
   },
   {
-    "name": "Amber Candle Duo",
-    "category": "Home",
-    "price": 1399,
-    "stock": 0,
-    "file": "52.jpg"
+    "name": "Amber Glass Lamp",
+    "category": "Objects",
+    "price": 7290,
+    "file": "studio-59.webp",
+    "stock": 127
   },
   {
-    "name": "Sage Throw Blanket",
-    "category": "Home",
-    "price": 2190,
-    "stock": 38,
-    "file": "53.jpg"
-  },
-  {
-    "name": "Rose Travel Tumbler",
-    "category": "Home",
-    "price": 2499,
-    "stock": 75,
-    "file": "54.jpg"
-  },
-  {
-    "name": "Dyson Airwrap",
-    "category": "Beauty",
-    "price": 42900,
-    "stock": 112,
-    "file": "55.jpg"
-  },
-  {
-    "name": "Dior Lip Oil",
-    "category": "Beauty",
-    "price": 3790,
-    "stock": 16,
-    "file": "56.png"
-  },
-  {
-    "name": "Lip Butter Balm Set",
-    "category": "Beauty",
-    "price": 3499,
-    "stock": 53,
-    "file": "57.jpg"
-  },
-  {
-    "name": "Rhode Glazing Milk",
-    "category": "Beauty",
-    "price": 2990,
-    "stock": 90,
-    "file": "58.jpg"
-  },
-  {
-    "name": "Gisou Hair Oil",
-    "category": "Beauty",
-    "price": 3299,
-    "stock": 127,
-    "file": "59.jpg"
-  },
-  {
-    "name": "Aesop Hand Wash",
-    "category": "Beauty",
-    "price": 2590,
-    "stock": 31,
-    "file": "60.jpg"
+    "name": "Omega Heritage",
+    "category": "Watches",
+    "price": 179000,
+    "file": "studio-60.webp",
+    "stock": 31
   }
 ]
