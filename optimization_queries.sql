@@ -91,7 +91,7 @@ SELECT
     p.payment_method,
     COUNT(*)                                              AS transaction_count,
     SUM(p.amount)                                         AS total_amount,
-    ROUND(100.0 * SUM(p.amount) / SUM(SUM(p.amount)) OVER (), 2) AS pct_of_revenue,
+    ROUND(100.0 * SUM(p.amount) / NULLIF(SUM(SUM(p.amount)) OVER (), 0), 2) AS pct_of_revenue,
     ROUND(AVG(p.amount), 2)                               AS avg_transaction
 FROM payments p
 WHERE p.payment_status = 'SUCCESS'
@@ -131,13 +131,14 @@ EXPLAIN ANALYZE
 SELECT
     cat.category_name,
     COUNT(DISTINCT oi.order_item_id)    AS items_sold,
-    COUNT(DISTINCT r.return_id)         AS items_returned,
-    ROUND(100.0 * COUNT(DISTINCT r.return_id)
+    COUNT(DISTINCT r.order_item_id)         AS items_returned,
+    ROUND(100.0 * COUNT(DISTINCT r.order_item_id)
           / NULLIF(COUNT(DISTINCT oi.order_item_id), 0), 2) AS return_rate_pct,
-    ROUND(COALESCE(SUM(r.refund_amount), 0), 2) AS total_refunded
+    ROUND(COALESCE(SUM(r.refund_amount) FILTER (WHERE r.refund_status = 'PROCESSED'), 0), 2) AS total_refunded
 FROM order_items oi
 JOIN products p   ON p.product_id = oi.product_id
 JOIN categories cat ON cat.category_id = p.category_id
+JOIN orders o ON o.order_id = oi.order_id AND o.status IN ('DELIVERED','RETURNED')
 LEFT JOIN returns r ON r.order_item_id = oi.order_item_id
 GROUP BY cat.category_name
 ORDER BY return_rate_pct DESC;

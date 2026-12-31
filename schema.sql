@@ -22,16 +22,8 @@
 --   payments, returns)
 -- =========================================================
 
-DROP TABLE IF EXISTS returns CASCADE;
-DROP TABLE IF EXISTS payments CASCADE;
-DROP TABLE IF EXISTS order_status_history CASCADE;
-DROP TABLE IF EXISTS order_items CASCADE;
-DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS inventory CASCADE;
-DROP TABLE IF EXISTS products CASCADE;
-DROP TABLE IF EXISTS categories CASCADE;
-DROP TABLE IF EXISTS warehouses CASCADE;
-DROP TABLE IF EXISTS customers CASCADE;
+-- Fresh installation only. Existing tables cause a safe rollback.
+BEGIN;
 
 -- =========================================================
 -- Reference / dimension tables
@@ -270,3 +262,4 @@ FROM orders o
 WHERE o.status NOT IN ('CANCELLED')
 GROUP BY DATE(o.order_date)
 ORDER BY order_day DESC;
+COMMIT;

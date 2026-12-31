@@ -13,7 +13,7 @@ SELECT
     pg_database.datname                          AS database,
     pg_size_pretty(pg_database_size(datname))    AS total_size
 FROM pg_database
-WHERE datname = 'ecommerce_dba';
+WHERE datname = current_database();
 
 -- ---------------------------------------------------------
 -- 2. Table sizes (data + indexes + TOAST), sorted largest first
@@ -94,7 +94,7 @@ SELECT
     count(*)                                       AS connections,
     max(now() - state_change)                      AS longest_in_state
 FROM pg_stat_activity
-WHERE datname = 'ecommerce_dba'
+WHERE datname = current_database()
 GROUP BY state, usename, datname
 ORDER BY connections DESC;
 
@@ -109,12 +109,9 @@ SELECT
     blocked.query       AS blocked_query,
     blocking.query      AS blocking_query,
     now() - blocked.query_start AS blocked_duration
-FROM pg_catalog.pg_locks bl
-JOIN pg_catalog.pg_stat_activity blocked  ON bl.pid = blocked.pid
-JOIN pg_catalog.pg_locks kl
-    ON bl.transactionid = kl.transactionid AND bl.pid != kl.pid
-JOIN pg_catalog.pg_stat_activity blocking ON kl.pid = blocking.pid
-WHERE NOT bl.granted;
+FROM pg_stat_activity blocked
+CROSS JOIN LATERAL unnest(pg_blocking_pids(blocked.pid)) AS blocker(pid)
+JOIN pg_stat_activity blocking ON blocking.pid = blocker.pid;
 
 -- ---------------------------------------------------------
 -- 8. Replication lag (run on primary)
@@ -150,29 +147,14 @@ WHERE n_dead_tup > 1000
 ORDER BY n_dead_tup DESC;
 
 -- ---------------------------------------------------------
--- 10. Bloat estimation (simplified)
--- ---------------------------------------------------------
--- For a more accurate bloat check, use pgstattuple extension:
---   CREATE EXTENSION IF NOT EXISTS pgstattuple;
---   SELECT * FROM pgstattuple('orders');
-
-SELECT
-    relname                                        AS table_name,
-    pg_size_pretty(pg_relation_size(oid))          AS current_size,
-    reltuples::bigint                              AS estimated_rows,
-    CASE WHEN reltuples > 0
-         THEN pg_size_pretty(
-                  (pg_relation_size(oid) / reltuples * 0.8)::bigint
-                  * reltuples::bigint
-              )
-         ELSE '0 bytes'
-    END                                            AS estimated_min_size
+-- 10. Physical relation size by component
+SELECT relname AS table_name,
+       pg_size_pretty(pg_table_size(oid)) AS heap_and_toast,
+       pg_size_pretty(pg_indexes_size(oid)) AS indexes
 FROM pg_class
-WHERE relkind = 'r'
-  AND relnamespace = 'public'::regnamespace
-ORDER BY pg_relation_size(oid) DESC;
+WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace
+ORDER BY pg_total_relation_size(oid) DESC;
 
--- ---------------------------------------------------------
 -- 11. Long-running transactions (potential MVCC bloat source)
 -- ---------------------------------------------------------
 SELECT
