@@ -1,0 +1,22 @@
+services:
+  db:
+    container_name: strata_primary
+    environment:
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?Set DASHBOARD_PASSWORD}
+    volumes:
+      - ./dashboard/catalog:/docker-entrypoint-initdb.d/catalog:ro
+      - ./dashboard/init.sql:/docker-entrypoint-initdb.d/05_demo.sql:ro
+  replica:
+    container_name: strata_replica
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-ecommerce_dba}
+      PGUSER: strata
+      PGPASSWORD: ${DASHBOARD_PASSWORD:?Set DASHBOARD_PASSWORD}

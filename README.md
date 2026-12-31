@@ -4,6 +4,10 @@ A PostgreSQL 16 order system with warehouse inventory, retry-safe checkout and a
 
 [Checkout SQL](checkout.sql) · [Concurrency tests](tests/checkout.py) · [Query plans](case_study.md) · [Replication](REPLICATION.md) · [Recovery](recovery_plan.md)
 
+## StrataDB dashboard
+
+[Open the setup guide](dashboard/README.md) for the interactive browser sandbox and the local PostgreSQL lab. Try 100 buyers competing for 10 units, cancel an order, compare eight query plans or watch WAL replay. The dashboard uses React, TypeScript, FastAPI and WebSockets.
+
 ## Try a checkout
 
 Use a fresh Docker Compose project with the repository as the working directory. Copy `.env.example` to `.env` and set distinct, random `POSTGRES_PASSWORD` and `REPLICATION_PASSWORD` values. Keep the default user and database for these commands.

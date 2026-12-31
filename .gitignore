@@ -8,4 +8,7 @@ __pycache__/
 *.bak
 .DS_Store
 Thumbs.db
-plans.json
+/plans.json
+
+node_modules/
+dist/
