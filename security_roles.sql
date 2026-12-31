@@ -20,7 +20,7 @@ CREATE POLICY analyst_active_only ON customers FOR SELECT TO analyst_ro USING (i
 GRANT SELECT (customer_id, signup_date, city, state, is_active) ON customers TO analyst_ro;
 GRANT SELECT ON v_daily_revenue TO analyst_ro;
 
--- Store changed fields without copying contact info or checkout keys.
+-- Store selected fields without copying contact info or checkout keys.
 CREATE TABLE audit_log (
     audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     table_name text NOT NULL,

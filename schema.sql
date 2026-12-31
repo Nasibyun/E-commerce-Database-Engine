@@ -10,11 +10,10 @@
 --    (a common real-world DBA/reporting requirement).
 --  - inventory is per (product, warehouse) to model multi-warehouse
 --    stock, which is what makes "low stock" queries non-trivial.
---  - Indexes are added deliberately AFTER you've run the "before"
---    EXPLAIN ANALYZE in step 4 of the project — don't create them
---    all up front, or you lose your before/after story.
+--  - Baseline indexes are created here. Candidate indexes live in
+--    optimization_queries.sql and can be evaluated with benchmark.py.
 --  - Triggers auto-populate order_status_history on INSERT so the
---    initial "PLACED" record is always present even if the app
+--    initial status matches the inserted order even if the app
 --    forgets to insert it.
 --
 -- Table count: 10 (customers, categories, products, warehouses,

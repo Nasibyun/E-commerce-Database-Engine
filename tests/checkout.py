@@ -73,6 +73,28 @@ class Engine(unittest.TestCase):
         self.assertEqual(results.count("sold out"), 15)
         self.assertEqual(self.stock(), [0, 2])
 
+    def test_reversed_carts(self):
+        admin("UPDATE inventory SET quantity=product_id*4")
+        params = [request(PAIR if i % 2 else PAIR[::-1]) for i in range(16)]
+        winners = [order for order in race(BUY, params) if order != "sold out"]
+        self.assertEqual(len(winners), 4)
+        self.assertEqual(len(set(winners)), 4)
+        self.assertEqual(self.stock(), [0, 0])
+
+    def test_customer_scope(self):
+        order = query(BUY, *request())
+        with self.assertRaises(pg.errors.NoDataFound):
+            query("SELECT transition_order(2,%s,'CANCELLED')", order)
+        self.assertEqual(self.stock(), [0, 2])
+        self.assertEqual(admin("SELECT status FROM orders WHERE order_id=%s", order), "PLACED")
+
+    def test_historical_orders(self):
+        order = admin("INSERT INTO orders(customer_id) VALUES(1) RETURNING order_id")
+        admin("INSERT INTO order_items(order_id,product_id,quantity,unit_price) VALUES(%s,1,1,4)", order)
+        with self.assertRaises(pg.errors.NoDataFound):
+            query(MOVE, order, "CANCELLED")
+        self.assertEqual(self.stock(), [1, 2])
+
     def test_retry_and_cancel(self):
         key, body = request(PAIR)
         ids = race(BUY, [(key, body), request(PAIR[::-1], key)] * 8)

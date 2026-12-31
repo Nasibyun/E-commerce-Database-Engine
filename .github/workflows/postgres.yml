@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - name: Start isolated primary and standby
+      - name: Configure isolated database credentials
         run: |
           password=$(openssl rand -hex 24)
           echo "POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
