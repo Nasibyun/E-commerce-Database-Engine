@@ -21,6 +21,7 @@ unindexed queries visibly slow (multi-second) on a typical machine.
 """
 
 import argparse
+import os
 import random
 import sys
 import time
@@ -238,15 +239,16 @@ def _flush_orders_and_items(cur, conn, order_batch, products, popularity):
 
     for order_id, (cust_id, order_date, status, _, _, _) in zip(order_ids, order_batch):
         n_items = np.random.choice([1, 2, 3, 4, 5], p=[0.45, 0.25, 0.15, 0.1, 0.05])
-        chosen = np.random.choice(product_ids, size=n_items, replace=False, p=popularity)
+        chosen = np.random.choice(product_ids, size=min(n_items, len(products)), replace=False, p=popularity)
         order_total = 0
         for pid in chosen:
             qty = random.randint(1, 3)
-            price = float(product_price[pid])
+            price = product_price[pid]
             item_rows.append((order_id, int(pid), qty, price))
             order_total += qty * price
 
         # Build realistic status history with intermediate transitions
+        # Remove the trigger-generated snapshot before loading the full timeline.
         status_rows.append((order_id, "PLACED", order_date))
         if status in ("CONFIRMED", "SHIPPED", "DELIVERED", "RETURNED"):
             status_rows.append((order_id, "CONFIRMED",
@@ -276,6 +278,7 @@ def _flush_orders_and_items(cur, conn, order_batch, products, popularity):
         "INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES %s",
         item_rows,
     )
+    cur.execute("DELETE FROM order_status_history WHERE order_id = ANY(%s)", (order_ids,))
     execute_values(
         cur,
         "INSERT INTO order_status_history (order_id, status, changed_at) VALUES %s",
@@ -359,13 +362,15 @@ def main():
         description="Populate the e-commerce database with realistic, skewed data.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("--dsn", default="dbname=ecommerce_dba user=postgres password=postgres host=localhost port=5432",
+    parser.add_argument("--dsn", default=os.getenv("DATABASE_URL", ""),
                         help="PostgreSQL connection string")
     parser.add_argument("--customers", type=int, default=50000, help="Number of customers to generate")
     parser.add_argument("--products", type=int, default=2000, help="Number of products to generate")
     parser.add_argument("--orders", type=int, default=600000, help="Number of orders to generate")
     args = parser.parse_args()
 
+    if min(args.customers, args.products, args.orders) < 1:
+        parser.error("All counts must be positive")
     start_time = time.time()
 
     conn = get_conn(args.dsn)
@@ -377,6 +382,9 @@ def main():
     print(f"  Target: {args.customers:,} customers, {args.products:,} products, {args.orders:,} orders")
     print(f"{'=' * 55}\n")
 
+    cur.execute("SELECT EXISTS (SELECT FROM categories) OR EXISTS (SELECT FROM customers) OR EXISTS (SELECT FROM warehouses)")
+    if cur.fetchone()[0]:
+        parser.error("Generate data in a fresh database only")
     category_ids = insert_categories(cur)
     warehouse_ids = insert_warehouses(cur)
     conn.commit()

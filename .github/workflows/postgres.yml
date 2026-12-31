@@ -1,0 +1,41 @@
+name: PostgreSQL integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: ecommerce_dba
+      PGPORT: '55432'
+      POSTGRES_PORT: '55432'
+      REPLICA_PORT: '55433'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Configure isolated database credentials
+        run: |
+          password=$(openssl rand -hex 24)
+          echo "POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "PGPASSWORD=$password" >> "$GITHUB_ENV"
+          echo "REPLICATION_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - run: docker compose up -d --wait --wait-timeout 150
+      - run: python -m pip install -r requirements.txt
+      - run: psql -X -v ON_ERROR_STOP=1 -f demo.sql
+      - run: tests/run.sh
+      - run: python generate_data.py --customers 200 --products 20 --orders 2000
+      - run: psql -X -v ON_ERROR_STOP=1 -f tests/invariants.sql
+      - run: psql -X -v ON_ERROR_STOP=1 -c "VACUUM ANALYZE"
+      - run: python benchmark.py > plans.json
+      - run: tests/replication.sh
+      - if: failure()
+        run: docker compose logs --tail 60
+      - if: always()
+        run: docker compose down -v

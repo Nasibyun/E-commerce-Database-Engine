@@ -1,12 +1,10 @@
 #!/bin/bash
-# 02-setup-replication.sh
-# Runs automatically on the primary's first boot (after schema.sql).
-# Creates a dedicated replication-only role and allows the replica
-# container to connect to it over the replication protocol.
-set -e
-
-psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
-    CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD 'replicator_pw';
-EOSQL
-
-echo "host replication replicator all md5" >> "$PGDATA/pg_hba.conf"
+# Executed on first boot of the primary, after the SQL migrations.
+set -euo pipefail
+: "${REPLICATION_PASSWORD:?Set REPLICATION_PASSWORD}"
+psql -X -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<'SQL'
+\getenv repl_password REPLICATION_PASSWORD
+SET log_statement = 'none';
+CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD :'repl_password';
+SQL
+echo 'host replication replicator all scram-sha-256' >> "$PGDATA/pg_hba.conf"

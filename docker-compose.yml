@@ -4,23 +4,20 @@ services:
     container_name: ecommerce_dba_db
     restart: unless-stopped
     environment:
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?Set REPLICATION_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-ecommerce_dba}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
-      # Note: 02-setup-replication.sh is NOT mounted here on purpose.
-      # Init scripts only run once, when the data directory is empty —
-      # since this container already has data, mounting it wouldn't do
-      # anything retroactively. See REPLICATION.md for the manual
-      # one-time commands to enable replication on an existing primary.
-      # (Anyone spinning this project up completely fresh CAN add that
-      # mount back in before their first `docker compose up`.)
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./checkout.sql:/docker-entrypoint-initdb.d/02_checkout.sql:ro
+      - ./security_roles.sql:/docker-entrypoint-initdb.d/03_security.sql:ro
+      - ./02-setup-replication.sh:/docker-entrypoint-initdb.d/04_replication.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-ecommerce_dba}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -47,16 +44,18 @@ services:
         condition: service_healthy
     environment:
       PRIMARY_HOST: db
-      REPLICATION_USER: ${REPLICATION_USER:-replicator}
-      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:-replicator_pw}
+      PGDATA: /var/lib/postgresql/data/standby
+      PGUSER: ${POSTGRES_USER:-postgres}
+      PGDATABASE: ${POSTGRES_DB:-ecommerce_dba}
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:?Set REPLICATION_PASSWORD}
     ports:
-      - "${REPLICA_PORT:-5433}:5432"
+      - "127.0.0.1:${REPLICA_PORT:-5433}:5432"
     volumes:
-      - pgdata_replica:/var/lib/postgresql/data
-      - ./replica-entrypoint.sh:/replica-entrypoint.sh
+      - standby_data:/var/lib/postgresql/data
+      - ./replica-entrypoint.sh:/replica-entrypoint.sh:ro
     entrypoint: ["bash", "/replica-entrypoint.sh"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "psql -XAtc 'SELECT pg_is_in_recovery()' | grep -qx t"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -76,14 +75,14 @@ services:
         condition: service_healthy
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@ecommerce.local}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-}
       PGADMIN_CONFIG_SERVER_MODE: "False"
     ports:
-      - "${PGADMIN_PORT:-8080}:80"
+      - "127.0.0.1:${PGADMIN_PORT:-8080}:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
 
 volumes:
   pgdata:
-  pgdata_replica:
+  standby_data:
   pgadmin_data:
