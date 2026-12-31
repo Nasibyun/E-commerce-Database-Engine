@@ -1,89 +1,360 @@
-# E-commerce database engine
+# StrataDB
 
-A PostgreSQL 16 order system with warehouse inventory, retry-safe checkout and a streaming read replica. The main experiment puts 16 independent database sessions in a race for the last unit of stock.
+**A concurrency-safe PostgreSQL transaction engine and interactive database engineering laboratory.**
 
-[Checkout SQL](checkout.sql) · [Concurrency tests](tests/checkout.py) · [Query plans](case_study.md) · [Replication](REPLICATION.md) · [Recovery](recovery_plan.md)
+StrataDB explores how real-world database systems handle concurrent transactions, inventory consistency, idempotent requests, query optimization, streaming replication, and disaster recovery.
 
-## StrataDB dashboard
+Built around an e-commerce workload, the project goes beyond traditional CRUD applications to investigate database correctness under contention and failure.
 
-[Open the setup guide](dashboard/README.md) for the interactive browser sandbox and the local PostgreSQL lab. Try 100 buyers competing for 10 units, cancel an order, compare eight query plans or watch WAL replay. The dashboard uses React, TypeScript, FastAPI and WebSockets.
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-## Try a checkout
+[Interactive Dashboard](dashboard/README.md) ·
+[Transaction Engine](checkout.sql) ·
+[Concurrency Tests](tests/checkout.py) ·
+[Performance Study](case_study.md) ·
+[Replication](REPLICATION.md) ·
+[Recovery](recovery_plan.md)
 
-Use a fresh Docker Compose project with the repository as the working directory. Copy `.env.example` to `.env` and set distinct, random `POSTGRES_PASSWORD` and `REPLICATION_PASSWORD` values. Keep the default user and database for these commands.
+---
 
-```sh
-docker compose up -d --wait
-docker compose exec -T db psql -X -U postgres -d ecommerce_dba -v ON_ERROR_STOP=1 -f - < demo.sql
-```
+## Overview
 
-In PowerShell, use `Get-Content demo.sql | docker compose exec -T db psql -X -U postgres -d ecommerce_dba -v ON_ERROR_STOP=1`.
+What happens when 16 independent database sessions compete for the last available unit of a product?
 
-The demo buys two ₹149.50 notebooks, retries the same request and cancels it. Both calls return the same order ID. The order total is ₹299.00, stock goes from two to zero and back to two, and history shows **PLACED → CONFIRMED → CANCELLED**. The demo rolls back its rows. Sequence numbers still advance.
+Can a checkout request be retried without creating duplicate orders?
 
-## What happens inside the transaction
+Can a failed transaction restore every previous inventory deduction?
+
+StrataDB investigates these problems through transactional SQL, row-level locking, database constraints, reproducible experiments, and an interactive visualization dashboard.
+
+| Engineering Metric | Value |
+|---|---:|
+| Concurrent database sessions in core experiment | 16 |
+| Interactive contention scenario | 100 buyers |
+| Query optimization experiments | 8 |
+| Original performance study | 600,000 orders |
+| Replication strategy | PostgreSQL WAL streaming |
+| Transaction isolation | READ COMMITTED |
+
+## Interactive Database Laboratory
+
+The StrataDB dashboard makes database internals observable through interactive experiments.
+
+- **Concurrency Lab** — Explore competing buyers and limited inventory.
+- **Transaction Lifecycle** — Observe checkout, retries, fulfillment, and cancellation.
+- **Query Performance** — Compare execution plans and indexing strategies.
+- **Replication Monitor** — Explore WAL streaming and standby replay.
+- **Inventory Consistency** — Understand how transactional locking prevents overselling.
+
+The dashboard uses React, TypeScript, FastAPI, and WebSockets.
+
+It includes a browser sandbox and a local PostgreSQL-backed laboratory.
+
+[Dashboard setup and documentation](dashboard/README.md)
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Validate and sort cart] --> B{New customer and key pair?}
-    B -->|No| C{Same cart and warehouse?}
-    C -->|Yes| D[Return original order ID]
-    C -->|No| E[Reject request]
-    B -->|Yes| F[Read catalog prices and decrement stock in product order]
-    F -->|Shortage| G[Roll back entire order]
-    F -->|Available| H[Store line prices and order total]
+    A[React + TypeScript Dashboard]
+    A --> B[Browser Sandbox]
+    A --> C[FastAPI Backend]
+    C --> D[Transaction Engine]
+    D --> E[(PostgreSQL Primary)]
+    E --> F[WAL Streaming]
+    F --> G[(Read Replica)]
+    E --> H[Audit and Monitoring]
+    E --> I[Backup and Recovery]
 ```
 
-- **Retries.** A partial unique index on customer and UUID serializes competing submissions. The cart accepts 1–100 distinct product IDs with positive integer quantities. Reordering the cart preserves its identity.
-- **Inventory.** Each update checks available stock as it takes the row lock. SQLSTATE `P1001` indicates a shortage. A failure on the last line reverses earlier deductions. Use the default READ COMMITTED isolation level.
-- **Fulfillment.** Orders progress from PLACED to CONFIRMED, SHIPPED and DELIVERED. Cancellation locks the order and restores stock once, before shipment. Repeating the current status is harmless. Historical imports lack reservation metadata and cannot release inventory.
-- **Permissions.** Grant the NOLOGIN role `app_rw` to a trusted backend. It can read the catalog and call the two functions. The backend authenticates customers and authorizes fulfillment actions. Analysts see active customer demographics and daily gross orders. Audit events retain selected fields and the session login.
-- **Scope.** Checkout reserves one warehouse per order. Payment settlement, refunds, automatic failover and user authentication are outside the live checkout path. Synthetic payments and returns support analysis.
+## Core Engineering Features
 
-## Verify the engine
+### Concurrency-Safe Checkout
 
-Use Bash, Python 3.12 and PostgreSQL 16 client tools. Set `PGPASSWORD` in your shell to the primary password. The scripts use libpq environment variables. Leave `DATABASE_URL` unset when following this example.
+Inventory deductions use conditional updates and row-level locking to prevent overselling under concurrent requests.
 
-```sh
-export PGHOST=127.0.0.1 PGPORT=5432 PGUSER=postgres PGDATABASE=ecommerce_dba
+Products are processed in a consistent order to reduce deadlock risk.
+
+If any item has insufficient inventory, the entire transaction rolls back.
+
+### Idempotent Transactions
+
+A partial unique index on customer identity and request UUID serializes competing submissions.
+
+- Identical requests return the original order ID.
+- Reordered carts preserve their identity.
+- Conflicting payloads using the same key are rejected.
+- Each cart supports 1–100 distinct products.
+
+### Order Lifecycle
+
+Orders follow a controlled state machine.
+
+```mermaid
+stateDiagram-v2
+    [*] --> PLACED
+    PLACED --> CONFIRMED
+    CONFIRMED --> SHIPPED
+    SHIPPED --> DELIVERED
+    PLACED --> CANCELLED
+    CONFIRMED --> CANCELLED
+```
+
+Cancellation restores reserved inventory exactly once.
+
+Repeated status updates are harmless, and invalid state transitions are rejected.
+
+### Streaming Replication
+
+A PostgreSQL standby receives and replays WAL records from the primary database.
+
+The replication tests verify replay consistency and rejection of write operations on the standby.
+
+### Security and Auditing
+
+- Role-based access control
+- Restricted application permissions
+- Read-only analytical access
+- Transaction and fulfillment audit records
+- Separation of application and administrative privileges
+
+### Backup and Recovery
+
+Database recovery is validated through dump-and-restore experiments that compare six tables between the original and restored databases.
+
+## Transaction Execution
+
+```mermaid
+flowchart TD
+    A[Checkout Request] --> B[Validate and Normalize Cart]
+    B --> C{Existing Request Key?}
+
+    C -->|Yes| D{Matching Payload?}
+    D -->|Yes| E[Return Existing Order]
+    D -->|No| F[Reject Request]
+
+    C -->|No| G[Read Prices and Lock Inventory]
+    G --> H{Sufficient Stock?}
+    H -->|No| I[Rollback Transaction]
+    H -->|Yes| J[Deduct Inventory]
+    J --> K[Persist Order and Line Items]
+    K --> L[Commit Transaction]
+```
+
+The checkout engine uses PostgreSQL transactions as the source of correctness rather than relying exclusively on application-level validation.
+
+## Performance Engineering
+
+StrataDB evaluates eight analytical queries using execution plans, buffer statistics, and candidate indexes.
+
+The following results were recorded on PostgreSQL 16.2 using 12,000 orders and 24,497 order lines.
+
+| Query | Baseline | Indexed | Change |
+|---|---:|---:|---:|
+| Customer lifetime value | 9.716 ms | 6.836 ms | -29.6% |
+| Low inventory | 0.814 ms | 0.389 ms | -52.2% |
+| Monthly category revenue | 25.561 ms | 38.024 ms | +48.8% |
+| Stalled orders | 4.085 ms | 3.636 ms | -11.0% |
+| Payment share | 3.280 ms | 5.137 ms | +56.6% |
+| Signup cohorts | 15.796 ms | 16.047 ms | +1.6% |
+| Category returns | 56.773 ms | 55.120 ms | -2.9% |
+| Warehouse utilization | 0.997 ms | 0.905 ms | -9.2% |
+
+Negative percentages indicate reduced execution time.
+
+Each query is warmed once and measured across five executions. The median execution plan is recorded with buffer statistics.
+
+Three queries became slower after indexing, demonstrating that additional indexes do not automatically improve database performance.
+
+Results depend on workload distribution, cache state, contention, and query planner decisions.
+
+[Detailed performance study](case_study.md) ·
+[Benchmark implementation](benchmark.py) ·
+[Monitoring queries](monitoring_queries.sql)
+
+## Getting Started
+
+### Prerequisites
+
+- Docker and Docker Compose
+- Python 3.12
+- PostgreSQL 16 client tools
+- Node.js and npm for the dashboard
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Nasibyun/StrataDB.git
+cd StrataDB
+```
+
+### 2. Configure the environment
+
+```bash
+cp .env.example .env
+```
+
+Set distinct, random values for `POSTGRES_PASSWORD` and
+`REPLICATION_PASSWORD`.
+
+Keep the default database and user when following the examples below.
+
+### 3. Start the database infrastructure
+
+```bash
+docker compose up -d --wait
+```
+
+### 4. Execute the checkout demonstration
+
+```bash
+docker compose exec -T db psql -X -U postgres \
+  -d ecommerce_dba -v ON_ERROR_STOP=1 -f - < demo.sql
+```
+
+For PowerShell:
+
+```powershell
+Get-Content demo.sql | docker compose exec -T db psql -X -U postgres -d ecommerce_dba -v ON_ERROR_STOP=1
+```
+
+The demonstration purchases two notebooks priced at ₹149.50 each, retries the request, and cancels the order.
+
+| Operation | Inventory |
+|---|---:|
+| Initial stock | 2 |
+| Successful checkout | 0 |
+| Duplicate request | 0 |
+| Cancellation | 2 |
+
+Both checkout requests return the same order ID.
+
+The demonstration rolls back its rows after execution, although sequence numbers continue to advance.
+
+### 5. Start the dashboard
+
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+For backend configuration and the PostgreSQL-backed laboratory, refer to the [dashboard documentation](dashboard/README.md).
+
+## Testing and Validation
+
+The integration suite covers:
+
+- Concurrent checkout requests
+- Inventory consistency
+- Duplicate request handling
+- Transaction rollback
+- Invalid inputs
+- Order state transitions
+- Application permissions
+- Audit records
+- Backup and restore consistency
+- WAL replay and standby write protection
+
+Configure the PostgreSQL connection:
+
+```bash
+export PGHOST=127.0.0.1
+export PGPORT=5432
+export PGUSER=postgres
+export PGDATABASE=ecommerce_dba
+```
+
+Set `PGPASSWORD` to the primary database password and leave
+`DATABASE_URL` unset.
+
+```bash
 python -m pip install -r requirements.txt
+
 tests/run.sh
 tests/replication.sh
 ```
 
-The integration suite requires an administrator in a disposable lab cluster. It creates two temporary databases, checks concurrent transactions, permissions, audit records and invalid inputs, then compares six tables after a dump and restore. The standby check waits for WAL replay and expects SQLSTATE 25006 on a write. [CI](.github/workflows/postgres.yml) also exercises Compose initialization and synthetic data.
+Run these tests against a disposable laboratory cluster with administrative access.
 
-## Measure query performance
+[Continuous Integration](.github/workflows/postgres.yml)
 
-Run once on a fresh primary. The generator commits in batches. Start with a new lab database if generation is interrupted. Imported orders describe historical activity independently of the current inventory snapshot.
+## Reproduce the Benchmarks
 
-```sh
-python generate_data.py --customers 1000 --products 150 --orders 12000
-psql -X -v ON_ERROR_STOP=1 -f tests/invariants.sql -c "VACUUM ANALYZE"
+Run against a fresh primary database.
+
+```bash
+python generate_data.py \
+  --customers 1000 \
+  --products 150 \
+  --orders 12000
+```
+
+```bash
+psql -X -v ON_ERROR_STOP=1 \
+  -f tests/invariants.sql \
+  -c "VACUUM ANALYZE"
+```
+
+```bash
 python benchmark.py > plans.json
 ```
 
-The benchmark runs all eight queries before and after building the candidate indexes. It warms each query once, records five execution times and saves the median plan with buffer statistics. It rolls back the indexes. Use an isolated lab because index builds can block writers. Running [optimization_queries.sql](optimization_queries.sql) directly **keeps** the indexes.
+The benchmark rolls back candidate indexes after measurement.
 
-One local PostgreSQL 16.2 run with 12,000 orders and 24,497 lines produced these medians. Timings vary with contention, cache state and planner choices.
+Running `optimization_queries.sql` directly retains the indexes.
 
-| Query | Baseline (ms) | Candidate indexes (ms) |
-|---|---:|---:|
-| Customer lifetime value | 9.716 | 6.836 |
-| Low inventory | 0.814 | 0.389 |
-| Monthly category revenue | 25.561 | 38.024 |
-| Stalled orders | 4.085 | 3.636 |
-| Payment share | 3.280 | 5.137 |
-| Signup cohorts | 15.796 | 16.047 |
-| Category returns | 56.773 | 55.120 |
-| Warehouse utilization | 0.997 | 0.905 |
+Use an isolated database because index creation can block writers.
 
-Three queries ran slower on this sample. Compare the actual plans before adopting an index. The [original 600,000-order study](case_study.md) used a different workload. [Monitoring SQL](monitoring_queries.sql) covers blocking sessions, WAL lag, relation sizes and maintenance.
+## Repository Guide
 
-## Existing installations
+| Component | Purpose |
+|---|---|
+| `checkout.sql` | Transaction and fulfillment engine |
+| `demo.sql` | Reproducible checkout demonstration |
+| `dashboard/` | Interactive database laboratory |
+| `tests/` | Integration and concurrency validation |
+| `generate_data.py` | Synthetic workload generation |
+| `benchmark.py` | Query performance measurement |
+| `optimization_queries.sql` | Candidate indexing strategies |
+| `monitoring_queries.sql` | Database observability |
+| `REPLICATION.md` | Streaming replication documentation |
+| `recovery_plan.md` | Backup and recovery procedures |
+| `case_study.md` | Performance engineering study |
 
-Docker runs initialization files only for an empty data directory. Use a separate Compose project and unused ports for evaluation. Stop older containers with conflicting names first. Keep existing volumes. The base schema now aborts on existing tables.
+## Design Decisions and Limitations
 
-For an original schema, test [checkout.sql](checkout.sql) on a restored copy before applying it once as the owner. The fresh-install role script does **not** migrate legacy grants or audit tables. Review old login passwords, the previous superuser role, inherited permissions, default grants and custom policies separately before switching an application to the new API.
+StrataDB intentionally focuses on database correctness,
+concurrency control, and performance engineering.
 
-Built by [Nasib](https://github.com/Nasibyun) · NIT Kurukshetra · [Portfolio](https://nasibyun.vercel.app)
+- Checkout reserves inventory from one warehouse per order.
+- Payment settlement and refunds are outside the live checkout path.
+- Customer authentication is delegated to the application layer.
+- Automatic failover is not implemented.
+- Historical imports do not reserve current inventory.
+- Historical orders without reservation metadata cannot release stock.
+
+Docker initialization requires an empty data directory.
+
+For existing installations, preserve existing volumes and validate
+schema changes on a restored database before migration. Review
+legacy grants, roles, audit tables, and security policies separately.
+
+## Author
+
+**Nasib**
+
+B.Tech Information Technology · NIT Kurukshetra
+
+[GitHub](https://github.com/Nasibyun) ·
+[Portfolio](https://nasibyun.vercel.app) ·
+[LinkedIn](https://www.linkedin.com/in/nasibyun/)
+
+---
+
+*Exploring database correctness, concurrency, and performance through reproducible engineering experiments.*
