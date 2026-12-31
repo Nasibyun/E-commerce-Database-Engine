@@ -1,0 +1,422 @@
+[
+  {
+    "name": "AirPods Max",
+    "category": "Audio",
+    "price": 24990,
+    "stock": 76,
+    "file": "1.jpg"
+  },
+  {
+    "name": "Milano Leather Bag",
+    "category": "Accessories",
+    "price": 12500,
+    "stock": 98,
+    "file": "2.png"
+  },
+  {
+    "name": "New Balance 530",
+    "category": "Footwear",
+    "price": 8999,
+    "stock": 120,
+    "file": "3.png"
+  },
+  {
+    "name": "Byredo Eau de Parfum",
+    "category": "Fragrance",
+    "price": 7200,
+    "stock": 12,
+    "file": "4.png"
+  },
+  {
+    "name": "Essential Cotton Tee",
+    "category": "Apparel",
+    "price": 1499,
+    "stock": 168,
+    "file": "5.png"
+  },
+  {
+    "name": "AirPods Pro",
+    "category": "Audio",
+    "price": 18990,
+    "stock": 28,
+    "file": "item-6.jpg"
+  },
+  {
+    "name": "Marshall Home Speaker",
+    "category": "Audio",
+    "price": 26999,
+    "stock": 65,
+    "file": "7.jpg"
+  },
+  {
+    "name": "Classic Wired Earbuds",
+    "category": "Audio",
+    "price": 1790,
+    "stock": 102,
+    "file": "8.jpg"
+  },
+  {
+    "name": "Retro Cassette Player",
+    "category": "Audio",
+    "price": 3299,
+    "stock": 6,
+    "file": "9.jpg"
+  },
+  {
+    "name": "Silver Music Player",
+    "category": "Audio",
+    "price": 5490,
+    "stock": 43,
+    "file": "10.jpg"
+  },
+  {
+    "name": "Sand Wireless Headphones",
+    "category": "Audio",
+    "price": 8999,
+    "stock": 80,
+    "file": "11.jpg"
+  },
+  {
+    "name": "Marshall On-Ear Headphones",
+    "category": "Audio",
+    "price": 11990,
+    "stock": 117,
+    "file": "12.jpg"
+  },
+  {
+    "name": "Blush JBL Headphones",
+    "category": "Audio",
+    "price": 4499,
+    "stock": 21,
+    "file": "13.jpg"
+  },
+  {
+    "name": "Canvas Carryall",
+    "category": "Accessories",
+    "price": 2499,
+    "stock": 58,
+    "file": "14.jpg"
+  },
+  {
+    "name": "Noir Sunglasses",
+    "category": "Accessories",
+    "price": 1990,
+    "stock": 95,
+    "file": "15.jpg"
+  },
+  {
+    "name": "Sculpted Gold Hoops",
+    "category": "Accessories",
+    "price": 1299,
+    "stock": 132,
+    "file": "16.jpg"
+  },
+  {
+    "name": "Dune Stacking Rings",
+    "category": "Accessories",
+    "price": 1799,
+    "stock": 36,
+    "file": "17.jpg"
+  },
+  {
+    "name": "Metro Backpack",
+    "category": "Accessories",
+    "price": 3499,
+    "stock": 73,
+    "file": "18.jpg"
+  },
+  {
+    "name": "Cherry Patent Bag",
+    "category": "Accessories",
+    "price": 5490,
+    "stock": 110,
+    "file": "19.jpg"
+  },
+  {
+    "name": "Navy Travel Tote",
+    "category": "Accessories",
+    "price": 6999,
+    "stock": 14,
+    "file": "20.jpg"
+  },
+  {
+    "name": "Suede Shopper",
+    "category": "Accessories",
+    "price": 4799,
+    "stock": 51,
+    "file": "21.jpg"
+  },
+  {
+    "name": "Classic Cap",
+    "category": "Accessories",
+    "price": 999,
+    "stock": 0,
+    "file": "22.jpg"
+  },
+  {
+    "name": "Cloud Court Sneakers",
+    "category": "Footwear",
+    "price": 3990,
+    "stock": 125,
+    "file": "23.jpg"
+  },
+  {
+    "name": "Taupe Suede Clogs",
+    "category": "Footwear",
+    "price": 7499,
+    "stock": 29,
+    "file": "24.jpg"
+  },
+  {
+    "name": "Ruby Ballet Flats",
+    "category": "Footwear",
+    "price": 2899,
+    "stock": 66,
+    "file": "25.jpg"
+  },
+  {
+    "name": "Adidas Gazelle Burgundy",
+    "category": "Footwear",
+    "price": 10999,
+    "stock": 103,
+    "file": "26.jpg"
+  },
+  {
+    "name": "Puma Speedcat Red",
+    "category": "Footwear",
+    "price": 9999,
+    "stock": 7,
+    "file": "27.jpg"
+  },
+  {
+    "name": "Silver Running Shoes",
+    "category": "Footwear",
+    "price": 8990,
+    "stock": 44,
+    "file": "28.jpg"
+  },
+  {
+    "name": "Black Platform Boots",
+    "category": "Footwear",
+    "price": 7890,
+    "stock": 81,
+    "file": "29.jpg"
+  },
+  {
+    "name": "White Classic Clogs",
+    "category": "Footwear",
+    "price": 3299,
+    "stock": 118,
+    "file": "30.jpg"
+  },
+  {
+    "name": "Chestnut Slippers",
+    "category": "Footwear",
+    "price": 2599,
+    "stock": 22,
+    "file": "31.jpg"
+  },
+  {
+    "name": "Coco Mademoiselle",
+    "category": "Fragrance",
+    "price": 11800,
+    "stock": 59,
+    "file": "32.jpg"
+  },
+  {
+    "name": "Dior Sauvage",
+    "category": "Fragrance",
+    "price": 9800,
+    "stock": 0,
+    "file": "33.jpg"
+  },
+  {
+    "name": "Tom Ford Lost Cherry",
+    "category": "Fragrance",
+    "price": 17990,
+    "stock": 133,
+    "file": "34.jpg"
+  },
+  {
+    "name": "Jo Malone Cologne",
+    "category": "Fragrance",
+    "price": 6200,
+    "stock": 37,
+    "file": "35.jpg"
+  },
+  {
+    "name": "Le Labo Santal 33",
+    "category": "Fragrance",
+    "price": 14990,
+    "stock": 74,
+    "file": "36.jpg"
+  },
+  {
+    "name": "YSL Libre",
+    "category": "Fragrance",
+    "price": 8499,
+    "stock": 111,
+    "file": "37.jpg"
+  },
+  {
+    "name": "Oversized Grey Hoodie",
+    "category": "Apparel",
+    "price": 2490,
+    "stock": 15,
+    "file": "38.jpg"
+  },
+  {
+    "name": "Relaxed Blue Denim",
+    "category": "Apparel",
+    "price": 3199,
+    "stock": 52,
+    "file": "39.png"
+  },
+  {
+    "name": "Navy Crewneck",
+    "category": "Apparel",
+    "price": 1999,
+    "stock": 89,
+    "file": "40.png"
+  },
+  {
+    "name": "Cocoa Zip Hoodie",
+    "category": "Apparel",
+    "price": 2799,
+    "stock": 126,
+    "file": "41.jpg"
+  },
+  {
+    "name": "Cable Knit Sweater",
+    "category": "Apparel",
+    "price": 3699,
+    "stock": 30,
+    "file": "42.jpg"
+  },
+  {
+    "name": "Forest Track Jacket",
+    "category": "Apparel",
+    "price": 4399,
+    "stock": 67,
+    "file": "43.jpg"
+  },
+  {
+    "name": "Black Biker Jacket",
+    "category": "Apparel",
+    "price": 7999,
+    "stock": 104,
+    "file": "44.jpg"
+  },
+  {
+    "name": "Oxford Stripe Shirt",
+    "category": "Apparel",
+    "price": 1899,
+    "stock": 8,
+    "file": "45.jpg"
+  },
+  {
+    "name": "Light Wash Denim Jacket",
+    "category": "Apparel",
+    "price": 3290,
+    "stock": 45,
+    "file": "46.jpg"
+  },
+  {
+    "name": "Pink iPhone 15",
+    "category": "Electronics",
+    "price": 54900,
+    "stock": 82,
+    "file": "47.jpg"
+  },
+  {
+    "name": "Instax Mini Camera",
+    "category": "Electronics",
+    "price": 6499,
+    "stock": 119,
+    "file": "48.jpg"
+  },
+  {
+    "name": "Kindle Paperwhite",
+    "category": "Electronics",
+    "price": 13999,
+    "stock": 23,
+    "file": "49.jpg"
+  },
+  {
+    "name": "Pocket Digital Camera",
+    "category": "Electronics",
+    "price": 9499,
+    "stock": 60,
+    "file": "50.jpg"
+  },
+  {
+    "name": "Striped Ceramic Mug",
+    "category": "Home",
+    "price": 790,
+    "stock": 97,
+    "file": "51.jpg"
+  },
+  {
+    "name": "Amber Candle Duo",
+    "category": "Home",
+    "price": 1399,
+    "stock": 0,
+    "file": "52.jpg"
+  },
+  {
+    "name": "Sage Throw Blanket",
+    "category": "Home",
+    "price": 2190,
+    "stock": 38,
+    "file": "53.jpg"
+  },
+  {
+    "name": "Rose Travel Tumbler",
+    "category": "Home",
+    "price": 2499,
+    "stock": 75,
+    "file": "54.jpg"
+  },
+  {
+    "name": "Dyson Airwrap",
+    "category": "Beauty",
+    "price": 42900,
+    "stock": 112,
+    "file": "55.jpg"
+  },
+  {
+    "name": "Dior Lip Oil",
+    "category": "Beauty",
+    "price": 3790,
+    "stock": 16,
+    "file": "56.png"
+  },
+  {
+    "name": "Lip Butter Balm Set",
+    "category": "Beauty",
+    "price": 3499,
+    "stock": 53,
+    "file": "57.jpg"
+  },
+  {
+    "name": "Rhode Glazing Milk",
+    "category": "Beauty",
+    "price": 2990,
+    "stock": 90,
+    "file": "58.jpg"
+  },
+  {
+    "name": "Gisou Hair Oil",
+    "category": "Beauty",
+    "price": 3299,
+    "stock": 127,
+    "file": "59.jpg"
+  },
+  {
+    "name": "Aesop Hand Wash",
+    "category": "Beauty",
+    "price": 2590,
+    "stock": 31,
+    "file": "60.jpg"
+  }
+]

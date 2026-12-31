@@ -1,3 +1,4 @@
+import { Inventory } from "./Inventory";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -746,7 +747,7 @@ function App() {
                       View all <ArrowRight />
                     </button>
                   </div>
-                  {productRows.map((p) => (
+                  {productRows.slice(0, 5).map((p) => (
                     <button
                       key={p.i}
                       className="product"
@@ -768,25 +769,7 @@ function App() {
             </>
           )}
           {(page === 1 || page === 0) && orderTable}
-          {page === 2 && (
-            <div className="catalog">
-              {productRows.map((p) => (
-                <section className="card" key={p.i}>
-                  <img src={image(p.i)} />
-                  <small>{p.category}</small>
-                  <h2>{p.name}</h2>
-                  <p>
-                    {money(p.price)} · {data.stock[p.i]} in stock{" "}
-                    {data.stock[p.i] < 20 ? "· Low stock" : ""}
-                  </p>
-                  <button className="btn" onClick={() => choose(p.i)}>
-                    <Plus />
-                    New order
-                  </button>
-                </section>
-              ))}
-            </div>
-          )}
+          {page === 2 && <Inventory stock={data.stock} choose={choose} />}
           {page === 4 && (
             <div className="grid">
               <section className="card pad">
@@ -808,8 +791,9 @@ function App() {
                   Product
                   <select value={item} onChange={(e) => pick(+e.target.value)}>
                     {products.map(([n], i) => (
-                      <option value={i} key={n}>
-                        {n}
+                      <option value={i} key={n} disabled={!data.stock[i]}>
+                        {n} ·{" "}
+                        {data.stock[i] ? money(products[i][2]) : "Sold out"}
                       </option>
                     ))}
                   </select>
@@ -975,7 +959,11 @@ function App() {
                   </span>
                   <b>{money(products[item][2])}</b>
                 </div>
-                <button className="btn primary" onClick={() => choose(item)}>
+                <button
+                  className="btn primary"
+                  disabled={!data.stock[item]}
+                  onClick={() => choose(item)}
+                >
                   New order
                 </button>
               </>
@@ -984,7 +972,14 @@ function App() {
               <>
                 {data.stock.map((q, i) =>
                   q < 20 ? (
-                    <button className="product" key={i} onClick={() => go(2)}>
+                    <button
+                      className="product"
+                      key={i}
+                      onClick={() => {
+                        pick(i);
+                        show("Product details");
+                      }}
+                    >
                       <Package />
                       {products[i][0]} · {q} left
                     </button>

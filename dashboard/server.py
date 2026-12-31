@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, closing
 from typing import Literal
 from uuid import UUID, uuid4
+from pathlib import Path
 
 import psycopg2 as pg
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException, Request
@@ -15,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+CATALOG = json.loads((Path(__file__).parent / "src/catalog.json").read_text())
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
@@ -107,7 +109,7 @@ async def feed(ws: WebSocket):
 
 
 class Purchase(BaseModel, extra="forbid"):
-    product: int = Field(ge=0, le=4)
+    product: int = Field(ge=0, lt=len(CATALOG))
     quantity: int = Field(ge=1, le=500)
     customer: int = Field(ge=0, le=15)
     key: UUID

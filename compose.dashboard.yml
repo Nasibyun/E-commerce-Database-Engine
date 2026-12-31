@@ -4,6 +4,7 @@ services:
     environment:
       DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?Set DASHBOARD_PASSWORD}
     volumes:
+      - ./dashboard/catalog:/docker-entrypoint-initdb.d/catalog:ro
       - ./dashboard/init.sql:/docker-entrypoint-initdb.d/05_demo.sql:ro
   replica:
     container_name: strata_replica

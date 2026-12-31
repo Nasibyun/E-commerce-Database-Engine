@@ -592,22 +592,133 @@ thead tr {
   text-align: center;
   padding: 36px;
 }
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.filters .input {
+  flex: 1 1 235px;
+  max-width: none;
+}
+.filters select {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.results {
+  margin: 22px 0 15px;
+}
+.results strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.results svg {
+  width: 15px;
+}
 .catalog {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .catalog .card {
-  padding: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
 }
-.catalog img {
+.photo {
+  position: relative;
+  background: #f6f4f6;
+  border-radius: 11px;
+  overflow: hidden;
+}
+.photo img {
   width: 100%;
-  height: 190px;
-  object-fit: contain;
-  background: #f8f8fa;
-  border-radius: 9px;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  display: block;
 }
-.catalog small,
-.catalog button {
-  margin: 14px 0 6px;
+.photo .badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.catalog .row {
+  margin: 10px 4px 6px;
+}
+.catalog h2 {
+  margin: 0 4px 6px;
+  line-height: 1.35;
+  flex: 1;
+  font-size: 16px;
+}
+.catalog .price {
+  margin: 4px 4px 15px;
+}
+.price small {
+  margin: 0;
+}
+.catalog .btn {
+  color: var(--wine);
+  background: #faf5f8;
+  border: 0;
+  width: 100%;
+  height: 36px;
+}
+.pagination {
+  justify-content: center;
+  gap: 6px;
+}
+.pagination button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+@media (max-width: 1200px) {
+  .catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 750px) {
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .filters .input {
+    flex-basis: 100%;
+  }
+  .filters select {
+    flex: 1;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .catalog .card {
+    padding: 9px;
+  }
+  .catalog h2 {
+    font-size: 14px;
+  }
+  .catalog small {
+    font-size: 11px;
+  }
+  .price {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .price strong {
+    font-size: 13px;
+  }
+  .catalog .row {
+    margin-inline: 1px;
+  }
+}
+@media (max-width: 360px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .filters select {
+    flex-basis: 40%;
+  }
 }
 .pad > * + * {
   margin-top: 20px;

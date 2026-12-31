@@ -12,13 +12,8 @@ CREATE ROLE strata LOGIN PASSWORD :'dashboard_password' IN ROLE app_rw, pg_read_
 GRANT SELECT ON orders, order_items, order_status_history TO strata;
 INSERT INTO warehouses(warehouse_name,city,state) VALUES
 ('Store','Panipat','Haryana'), ('Race','Panipat','Haryana');
-INSERT INTO categories(category_name) VALUES ('Demo');
-INSERT INTO products(sku,product_name,unit_price,category_id) VALUES
-('S1','AirPods Max',24990,1), ('S2','Milano Leather Bag',12500,1),
-('S3','New Balance 530',8999,1),('S4','Byredo Eau de Parfum',7200,1),
-('S5','Essential Cotton Tee',1499,1);
-INSERT INTO inventory(product_id,warehouse_id,quantity)
-SELECT product_id,1,5000 FROM products;
+\ir catalog/expand.sql
+UPDATE inventory SET quantity=5000 WHERE warehouse_id=1;
 INSERT INTO inventory(product_id,warehouse_id,quantity) VALUES (1,2,0);
 INSERT INTO customers(first_name,last_name,email)
 SELECT 'Demo',n::text, n||'@example.org' FROM generate_series(1,116) n;
@@ -36,7 +31,7 @@ BEGIN
   FOR d IN REVERSE 59..0 LOOP
     n := 6 + floor(random()*22) + (59-d)/6;
     FOR j IN 1..n LOOP
-      p := 1+floor(random()*5);
+      p := 1+floor(random()*(SELECT count(*) FROM products));
       buyer := 1+floor(random()*16);
       stamp := now()-make_interval(days=>d,mins=>n-j+1);
       oid := checkout(buyer,1,gen_random_uuid(),jsonb_build_array(jsonb_build_object('product_id',p,'quantity',1)));
@@ -56,7 +51,8 @@ BEGIN
     END LOOP;
   END LOOP;
 END $$;
-UPDATE inventory SET quantity=(ARRAY[76,98,120,12,168])[product_id] WHERE warehouse_id=1;
+UPDATE inventory SET quantity=seed.quantity FROM catalog_seed seed
+WHERE inventory.product_id=seed.id AND inventory.warehouse_id=1;
 CREATE FUNCTION set_race_stock(n int) RETURNS void LANGUAGE sql SECURITY DEFINER
 SET search_path=pg_catalog,public,pg_temp AS $$
  UPDATE inventory SET quantity=n WHERE warehouse_id=2 AND product_id=1 AND n BETWEEN 1 AND 50;

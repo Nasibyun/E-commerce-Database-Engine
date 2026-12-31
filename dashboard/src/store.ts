@@ -1,10 +1,8 @@
-export const products = [
-  ["AirPods Max", "Audio", 24990],
-  ["Milano Leather Bag", "Accessories", 12500],
-  ["New Balance 530", "Footwear", 8999],
-  ["Byredo Eau de Parfum", "Fragrance", 7200],
-  ["Essential Cotton Tee", "Apparel", 1499],
-] as const;
+import catalog from "./catalog.json";
+export const products = catalog.map(
+  (p) => [p.name, p.category, p.price] as const,
+);
+const initialStock = () => catalog.map((p) => p.stock);
 export const names = [
   "Aarav Sharma",
   "Diya Patel",
@@ -70,8 +68,7 @@ export const timeOf = (n: number) =>
     hour: "2-digit",
     minute: "2-digit",
   });
-export const image = (p: number) =>
-  "/products/" + (p + 1) + (p === 0 ? ".jpg" : ".png");
+export const image = (p: number) => "/products/" + catalog[p].file;
 export const randomKey = () => crypto.randomUUID();
 export const key = "strata-v2";
 export function sample(): Data {
@@ -88,9 +85,7 @@ export function sample(): Data {
     const n = Math.round(counts[29 - (d % 30)] * (d >= 30 ? 0.84 : 1));
     for (let j = 0; j < n; j++) {
       const id = 14300 + orders.length,
-        product = [0, 1, 2, 3, 4, 0, 1, 2, 0, 1, 3, 4, 0, 2, 1, 0][
-          Math.floor(random() * 16)
-        ];
+        product = Math.floor(random() * products.length);
       const buyer = names[Math.floor(random() * names.length)],
         quantity = random() > 0.9 ? 2 : 1;
       const time = now - day * d - (n - j) * 90000;
@@ -128,11 +123,18 @@ export function sample(): Data {
       });
     }
   }
-  return { orders, events, stock: [76, 98, 120, 12, 168] };
+  return { orders, events, stock: initialStock() };
 }
 export function load(): Data {
   const raw = localStorage.getItem(key);
-  if (raw) return JSON.parse(raw);
+  if (raw) {
+    const saved: Data = JSON.parse(raw);
+    if (saved.stock.length < products.length) {
+      saved.stock.push(...initialStock().slice(saved.stock.length));
+      localStorage.setItem(key, JSON.stringify(saved));
+    }
+    return saved;
+  }
   const data = sample();
   localStorage.setItem(key, JSON.stringify(data));
   return data;

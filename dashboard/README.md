@@ -26,4 +26,17 @@ Open [localhost:8000](http://localhost:8000). The header shows PostgreSQL when c
 
 ## Photography
 
-The five product thumbnails and silk texture are Pinterest search previews. The pins are linked in [sources.json](src/sources.json) and Help & resources. No pictures were generated. Verify reuse permissions or replace these samples with licensed assets before public distribution. Keep the existing file names and formats.
+The 60 product thumbnails and silk texture are Pinterest search previews. The pins are linked in [sources.json](src/sources.json) and Help & resources. No pictures were generated. Verify reuse permissions or replace these samples with licensed assets before public distribution. Keep the existing file names and formats.
+
+## Inventory upgrade
+
+The catalog has 60 products across eight categories, with 12 per page. Search by name or exact SKU (S1 through S60), filter by category or stock status and export all matching rows. Low stock means 1–19 units. The existing sandbox appends the extra stock entries without changing past orders. Use Reset sandbox only if you want newly generated order history across all products.
+
+For an existing five-item Docker lab, back up the database, then run these commands from the repository root. They use the lab's configured database and owner. The migration verifies known product IDs, appends the new items and preserves existing stock and orders.
+
+```sh
+docker compose -p strata-lab -f docker-compose.yml -f compose.dashboard.yml exec -T db sh -c 'psql -X -1 -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f -' < dashboard/catalog/expand.sql
+docker compose -p strata-lab -f docker-compose.yml -f compose.dashboard.yml up --build -d --wait
+```
+
+A fresh Docker lab loads the full catalog automatically. Keep src/catalog.json, catalog/expand.sql and the product photos in sync. The backend smoke test checks every SKU, name, price, category and initial quantity against PostgreSQL.
